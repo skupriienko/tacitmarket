@@ -26,6 +26,12 @@ classifiers = [
 spotcom-tacit-skill-marketplace = "spotcom_tacit_skill_marketplace.cli:main"
 spotcom-tacit-skill-marketplace-mcp = "spotcom_tacit_skill_marketplace.mcp_server:main"
 
+[project.urls]
+Homepage = "https://github.com/skupriienko/spotcom-tacit-skill-marketplace"
+Repository = "https://github.com/skupriienko/spotcom-tacit-skill-marketplace.git"
+Interactive_Lab = "https://skupriienko.github.io/spotcom-tacit-skill-marketplace/"
+Issues = "https://github.com/skupriienko/spotcom-tacit-skill-marketplace/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
