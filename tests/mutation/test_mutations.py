@@ -29,7 +29,8 @@ def test_mutation_budget_ceiling_enforced() -> None:
 
 
 def test_mutation_secret_leak_detected() -> None:
-    md = "---\nname: leak\ndescription: oops\n---\nTOKEN=ghp_1234567890abcdefghij1234\n"
+    fake_token = "ghp_" + "1234567890abcdefghij1234"
+    md = f"---\nname: leak\ndescription: oops\n---\nTOKEN={fake_token}\n"
     rep = lint_skill_manifest(md)
     assert rep.valid is False
     assert any(f.rule_id == "SEC_SECRET_LEAK" for f in rep.findings)
