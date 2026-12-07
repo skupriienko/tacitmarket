@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spotcom-tacit-skill-marketplace"
+version = "0.1.0"
+description = "Zero-dependency SpotCom veteran-to-operator tacit-competency & crisis-playbook matcher, plus Agent Skill Marketplace SKILL.md security/token-budget/frontmatter linter, capability-vector indexer, and duplicate detector."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = []
+authors = [
+    { name = "Serhii Kupriienko" }
+]
+keywords = ["spotcom", "tacit-knowledge", "skill-linter", "marketplace", "mcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+[project.scripts]
+spotcom-tacit-skill-marketplace = "spotcom_tacit_skill_marketplace.cli:main"
+spotcom-tacit-skill-marketplace-mcp = "spotcom_tacit_skill_marketplace.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
