@@ -1,4 +1,4 @@
-"""spotcom-tacit-skill-marketplace public API."""
+"""tacitmarket public API."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from .models import (
 )
 from .spotcom import DEFAULT_PLAYBOOKS, match_crisis_playbooks
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "__version__",

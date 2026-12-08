@@ -3,15 +3,15 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "spotcom-tacit-skill-marketplace"
-version = "0.1.0"
-description = "Zero-dependency SpotCom veteran-to-operator tacit-competency & crisis-playbook matcher, plus Agent Skill Marketplace SKILL.md security/token-budget/frontmatter linter, capability-vector indexer, and duplicate detector."
+name = "tacitmarket"
+version = "0.1.1"
+description = "Stop bloating agent context with oversized, duplicate, or risky SKILL.md files: SpotCom crisis-playbook matcher, <4KB SKILL.md security/budget linter, capability indexer, and duplicate skill detector."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
 dependencies = []
 authors = [
-    { name = "Serhii Kupriienko" }
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
 ]
 keywords = ["spotcom", "tacit-knowledge", "skill-linter", "marketplace", "mcp"]
 classifiers = [
@@ -23,14 +23,14 @@ classifiers = [
 ]
 
 [project.scripts]
-spotcom-tacit-skill-marketplace = "spotcom_tacit_skill_marketplace.cli:main"
-spotcom-tacit-skill-marketplace-mcp = "spotcom_tacit_skill_marketplace.mcp_server:main"
+tacitmarket = "tacitmarket.cli:main"
+tacitmarket-mcp = "tacitmarket.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/spotcom-tacit-skill-marketplace"
-Repository = "https://github.com/skupriienko/spotcom-tacit-skill-marketplace.git"
-Interactive_Lab = "https://skupriienko.github.io/spotcom-tacit-skill-marketplace/"
-Issues = "https://github.com/skupriienko/spotcom-tacit-skill-marketplace/issues"
+Homepage = "https://github.com/skupriienko/tacitmarket"
+Repository = "https://github.com/skupriienko/tacitmarket.git"
+Interactive_Lab = "https://skupriienko.github.io/tacitmarket/"
+Issues = "https://github.com/skupriienko/tacitmarket/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

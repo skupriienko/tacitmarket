@@ -1,4 +1,4 @@
-"""Typed data models for spotcom-tacit-skill-marketplace."""
+"""Typed data models for tacitmarket."""
 
 from __future__ import annotations
 

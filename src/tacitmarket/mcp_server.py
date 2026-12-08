@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for spotcom-tacit-skill-marketplace."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for tacitmarket."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from .marketplace import (
 from .spotcom import match_crisis_playbooks
 
 MCP_PROTOCOL_VERSION = "2026-07-28"
-SERVER_NAME = "spotcom-tacit-skill-marketplace-mcp"
+SERVER_NAME = "tacitmarket-mcp"
 SERVER_VERSION = __version__
 MAX_PAYLOAD_BYTES = 4 * 1024 * 1024  # 4 MiB payload guard
 

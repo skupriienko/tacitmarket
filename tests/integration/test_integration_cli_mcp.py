@@ -6,8 +6,8 @@ import io
 import json
 from pathlib import Path
 
-from spotcom_tacit_skill_marketplace.cli import main as cli_main
-from spotcom_tacit_skill_marketplace.mcp_server import (
+from tacitmarket.cli import main as cli_main
+from tacitmarket.mcp_server import (
     MCP_PROTOCOL_VERSION,
     TOOLS,
     serve_stdio,

@@ -1,72 +1,66 @@
-# spotcom-tacit-skill-marketplace
+# tacitmarket
 
-[![CI](https://github.com/skupriienko/spotcom-tacit-skill-marketplace/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/spotcom-tacit-skill-marketplace/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg)
+[![CI](https://github.com/skupriienko/tacitmarket/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/tacitmarket/actions/workflows/ci.yml) ![Version v0.1.1](https://img.shields.io/badge/version-v0.1.1-blue.svg) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg) ![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg) ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
 
-Zero-dependency tacit skill matcher, manifest linter, capability indexer, and semantic duplicate detector.
-
-## Why It Exists & Architecture
-
-Agent skill libraries grow rapidly into overlapping, inconsistently formatted manifests that confuse routing. `spotcom-tacit-skill-marketplace` indexes skill capabilities, lints manifests against strict contracts, detects near-duplicate skills, and matches playbooks to task intents deterministically.
-
-### Module Layout
-
-- `matcher.py` — Playbook and tacit-skill routing engine.
-- `linter.py` — Manifest contract validation and structural hygiene checks.
-- `indexer.py` — Capability indexing and duplicate skill detection.
-- `cli.py` & `mcp_server.py` — CLI subcommands (`match-playbook`, `lint-skill`, `index-skills`, `detect-duplicates`) and MCP server.
+Stop bloating agent context with oversized, duplicate, or risky SKILL.md files: SpotCom crisis-playbook matcher, <4KB SKILL.md security/budget linter, capability indexer, and duplicate skill detector.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/spotcom-tacit-skill-marketplace.git"
+pip install -e .
 ```
 
 ## Quickstart
 
-### CLI
+Run the verified quickstart script:
 
 ```bash
-spotcom-tacit-skill-marketplace lint-skill --input SKILL.md
-spotcom-tacit-skill-marketplace index-skills --dir ./skills
-spotcom-tacit-skill-marketplace selftest
+python examples/quickstart.py
+tacitmarket --help
 ```
-
-Available CLI subcommands: `match-playbook`, `lint-skill`, `index-skills`, `detect-duplicates`, `selftest`, `version`.
-
-### Python API
 
 ```python
-from spotcom_tacit_skill_marketplace.indexer import index_capabilities
+"""Quickstart example for tacitmarket."""
+from tacitmarket import (
+    detect_duplicate_skills,
+    index_skill_capabilities,
+    lint_skill_manifest,
+    match_crisis_playbooks,
+)
 
-index = index_capabilities([{"name": "audit-api", "tags": ["security", "rest"]}])
-print(index)
+matches = match_crisis_playbooks("database connection pool exhaustion during deploy", top_k=2)
+assert matches.matches
+
+lint = lint_skill_manifest("---\nname: safe-skill\ndescription: Demo\n---\n# Steps\n1. Verify.\n")
+assert lint.valid is True
+
+idx = index_skill_capabilities([{"name": "s1", "content": "audit sql queries"}])
+assert idx.skill_count == 1
+
+dups = detect_duplicate_skills([{"name": "a", "content": "x y"}, {"name": "b", "content": "p q"}])
+assert dups.skills_checked == 2
+print("tacitmarket quickstart OK:", matches.matches[0].playbook_id)
 ```
 
-### MCP Server (Stdio JSON-RPC 2.0)
+## Technical Architecture & Specialist Reference
 
-```json
-{
-  "mcpServers": {
-    "spotcom-tacit-skill-marketplace": {
-      "command": "spotcom-tacit-skill-marketplace-mcp",
-      "args": []
-    }
-  }
-}
-```
+See [docs/spec.md](docs/spec.md) for the full specification.
 
-Exposed MCP tools: `spotcom_match_playbook`, `skill_lint_manifest`, `skill_index_capabilities`, `skill_detect_duplicates`.
+| Component | Responsibility |
+| :--- | :--- |
+| `engine.py` / submodules | Crisis playbook matcher (`match_crisis_playbooks`), SKILL.md linter (`lint_skill_manifest`), capability indexer (`index_skill_capabilities`), duplicate detector (`detect_duplicate_skills`). |
+| `models.py` | Typed reports (`SpotComMatchReport`, `SkillLintReport`, `CapabilityIndexReport`, `DuplicateReport`). |
+| `cli.py` & `mcp_server.py` | CLI (`match-playbook`, `lint-skill`, `index-skills`, `detect-duplicates`, `selftest`, `version`) and MCP server. |
 
-All MCP tools communicate over newline-delimited JSON-RPC 2.0 on `stdio` with deterministic outputs and zero external network calls.
+- **CLI subcommands:** `match-playbook`, `lint-skill`, `index-skills`, `detect-duplicates`, `selftest`, `version`
+- **MCP server:** `tacitmarket-mcp` (stdio JSON-RPC 2.0)
 
-## Development & Verification
+## When NOT to Use
 
-```bash
-pytest -q
-```
+- You need semantic vector embeddings or an external vector database (use Qdrant/pgvector).
+- You want remote package registry hosting or runtime sandboxing of skill scripts.
+- You are linting non-Markdown skill definitions.
 
-See [SECURITY.md](SECURITY.md) for vulnerability reporting.
+## Maintainer
 
-## License
-
-Dual-licensed under **Apache-2.0** for open-source and **Community Seed** usage (`< 200` employees and `< $10M` annual revenue), and a commercial license for larger organizations. See [LICENSE](LICENSE) and [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md) for details.
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/

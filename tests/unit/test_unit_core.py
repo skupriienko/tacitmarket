@@ -1,8 +1,8 @@
-"""Unit tests for spotcom-tacit-skill-marketplace."""
+"""Unit tests for tacitmarket."""
 
 from __future__ import annotations
 
-from spotcom_tacit_skill_marketplace import (
+from tacitmarket import (
     detect_duplicate_skills,
     index_skill_capabilities,
     lint_skill_manifest,

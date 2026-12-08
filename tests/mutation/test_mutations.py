@@ -1,10 +1,10 @@
-"""Mutation-sensitivity tests for spotcom-tacit-skill-marketplace."""
+"""Mutation-sensitivity tests for tacitmarket."""
 
 from __future__ import annotations
 
 import pytest
 
-from spotcom_tacit_skill_marketplace import (
+from tacitmarket import (
     detect_duplicate_skills,
     lint_skill_manifest,
     match_crisis_playbooks,

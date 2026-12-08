@@ -1,10 +1,10 @@
-"""Property-based invariant tests for spotcom-tacit-skill-marketplace."""
+"""Property-based invariant tests for tacitmarket."""
 
 from __future__ import annotations
 
 import random
 
-from spotcom_tacit_skill_marketplace import (
+from tacitmarket import (
     detect_duplicate_skills,
     index_skill_capabilities,
     lint_skill_manifest,

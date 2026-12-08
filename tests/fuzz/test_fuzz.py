@@ -1,15 +1,15 @@
-"""Fuzz tests for spotcom-tacit-skill-marketplace."""
+"""Fuzz tests for tacitmarket."""
 
 from __future__ import annotations
 
 import json
 import random
 
-from spotcom_tacit_skill_marketplace import (
+from tacitmarket import (
     lint_skill_manifest,
     match_crisis_playbooks,
 )
-from spotcom_tacit_skill_marketplace.mcp_server import MAX_PAYLOAD_BYTES, handle_raw_line
+from tacitmarket.mcp_server import MAX_PAYLOAD_BYTES, handle_raw_line
 
 
 def test_fuzz_lint_and_spotcom_arbitrary_strings() -> None:
