@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "tacitmarket"
-version = "0.1.1"
+version = "0.1.2"
 description = "Stop bloating agent context with oversized, duplicate, or risky SKILL.md files: SpotCom crisis-playbook matcher, <4KB SKILL.md security/budget linter, capability indexer, and duplicate skill detector."
 readme = "README.md"
 license = "Apache-2.0"
@@ -52,3 +52,6 @@ strict = true
 python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
+
+[tool.setuptools.package-data]
+tacitmarket = ["py.typed"]
