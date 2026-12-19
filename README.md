@@ -21,6 +21,7 @@ tacitmarket --help
 
 ```python
 """Quickstart example for tacitmarket."""
+
 from tacitmarket import (
     detect_duplicate_skills,
     index_skill_capabilities,

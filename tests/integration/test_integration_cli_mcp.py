@@ -55,9 +55,7 @@ def test_integration_mcp_stdio_roundtrip() -> None:
             "method": "tools/call",
             "params": {
                 "name": "skill_lint_manifest",
-                "arguments": {
-                    "markdown_text": "---\nname: ok\ndescription: Clean.\n---\n# Ok\n"
-                },
+                "arguments": {"markdown_text": "---\nname: ok\ndescription: Clean.\n---\n# Ok\n"},
             },
         },
     ]

@@ -39,10 +39,7 @@ def test_property_lint_score_bounded_0_100() -> None:
 def test_property_duplicate_symmetry_and_bounds() -> None:
     rng = random.Random(19)
     vocab = ["postgres", "docker", "pytest", "ruff", "mypy", "redis", "kafka"]
-    skills = [
-        {"name": f"sk{i}", "content": " ".join(rng.choices(vocab, k=8))}
-        for i in range(6)
-    ]
+    skills = [{"name": f"sk{i}", "content": " ".join(rng.choices(vocab, k=8))} for i in range(6)]
     idx = index_skill_capabilities(skills)
     assert idx.skill_count == 6
     dup = detect_duplicate_skills(skills, threshold=0.5)
