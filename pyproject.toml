@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=75.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tacitmarket"
+version = "0.1.2"
+description = "Stop bloating agent context with oversized, duplicate, or risky SKILL.md files: SpotCom crisis-playbook matcher, <4KB SKILL.md security/budget linter, capability indexer, and duplicate skill detector."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = []
+authors = [
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+keywords = ["spotcom", "tacit-knowledge", "skill-linter", "marketplace", "mcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+[project.scripts]
+tacitmarket = "tacitmarket.cli:main"
+tacitmarket-mcp = "tacitmarket.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/tacitmarket"
+Repository = "https://github.com/skupriienko/tacitmarket.git"
+Interactive_Lab = "https://skupriienko.github.io/tacitmarket/"
+Issues = "https://github.com/skupriienko/tacitmarket/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.setuptools.package-data]
+tacitmarket = ["py.typed"]
